@@ -16,7 +16,7 @@
   border-bottom: 1px solid #dee2e6;
 }
 
-.button {
+.link {
   padding: 6px 12px;
   font-size: 16px;
   color: #fff;
@@ -27,6 +27,6 @@
   transition: background-color 0.2s ease;
 }
 
-.button:hover {
+.link:hover {
   background-color: #0b5ed7;
 }

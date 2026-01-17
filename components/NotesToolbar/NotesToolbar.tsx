@@ -2,9 +2,7 @@
 
 import css from './NotesToolbar.module.css';
 import SearchBox from '../SearchBox/SearchBox';
-import Modal from '../Modal/Modal';
-import NoteForm from '../NoteForm/NoteForm';
-import { useState } from 'react';
+import Link from 'next/link';
 
 interface NotesToolbarProps {
   search: string;
@@ -15,21 +13,13 @@ export default function NotesToolbar({
   search,
   onSearchChange,
 }: NotesToolbarProps) {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  
 
   return (
     <div className={css.toolbar}>
       <SearchBox value={search} onChange={onSearchChange} />
 
-      <button className={css.button} onClick={() => setIsModalOpen(true)}>
-        Create note +
-      </button>
-
-      {isModalOpen && (
-        <Modal onClose={() => setIsModalOpen(false)}>
-          <NoteForm onClose={() => setIsModalOpen(false)} />
-        </Modal>
-      )}
+      <Link className={css.link} href='/notes/action/create'>Create note +</Link>
     </div>
   );
 }

@@ -5,6 +5,35 @@ import {
   HydrationBoundary,
   QueryClient,
 } from '@tanstack/react-query';
+import { Metadata } from 'next';
+
+type MetadataProps = {
+  params: Promise<{ slug: string[] }>;
+};
+export async function generateMetadata({
+  params,
+}: MetadataProps): Promise<Metadata> {
+  const { slug } = await params;
+  const tag = slug[0] === 'all' ? 'All' : slug[0];
+  return {
+    title: `${tag} notes`,
+    description: `Browse notes filtered by ${tag}`,
+    openGraph: {
+      title: `Notes filtered by ${tag}`,
+      description: `Browse notes filtered by ${tag}`,
+      url: `/notes/filter/${slug.join('/')}`,
+      images: [
+        {
+          url: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
+          width: 1200,
+          height: 630,
+          alt: `Notes filtered by ${tag}`,
+        },
+      ],
+    },
+  };
+}
+
 type Props = {
   params: Promise<{ slug: string[] }>;
 };
