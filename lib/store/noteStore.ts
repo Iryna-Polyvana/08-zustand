@@ -2,7 +2,6 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { CreateNoteData } from '../api';
 
-
 const initialDraft: CreateNoteData = {
   title: '',
   content: '',
@@ -17,11 +16,11 @@ type NoteDraftStore = {
 
 export const useNoteStore = create<NoteDraftStore>()(
   persist(
-    (set) => ({
+    set => ({
       draft: initialDraft,
 
-      setDraft: (note) =>
-        set((state) => ({
+      setDraft: note =>
+        set(state => ({
           draft: {
             ...state.draft,
             ...note,
@@ -35,7 +34,7 @@ export const useNoteStore = create<NoteDraftStore>()(
     }),
     {
       name: 'note-draft',
-      partialize: (state) => ({ draft: state.draft }),
+      partialize: state => ({ draft: state.draft }),
     }
   )
 );

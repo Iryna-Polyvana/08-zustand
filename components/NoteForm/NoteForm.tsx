@@ -11,13 +11,15 @@ export default function NoteForm() {
   const { draft, setDraft, clearDraft } = useNoteStore();
 
   const handleChange = (
-    event: React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>
+    event: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
   ) => {
     setDraft({
       ...draft,
       [event.target.name]: event.target.value,
     });
-  }
+  };
 
   const mutation = useMutation({
     mutationFn: createNote,
