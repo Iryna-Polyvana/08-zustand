@@ -28,7 +28,7 @@ export const fetchNoteById = async (id: string): Promise<Note> => {
   return res.data;
 };
 
-type CreateNoteData = {
+export type CreateNoteData = {
   title: string;
   content: string;
   tag: string;

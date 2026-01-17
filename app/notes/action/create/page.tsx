@@ -4,16 +4,14 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Create note',
-  description:
-    'Create a new note to organize your tasks, ideas, and plans.',
+  description: 'Create a new note to organize your tasks, ideas, and plans.',
   metadataBase: new URL('https://08-zustand-ecru-tau.vercel.app'),
   alternates: {
     canonical: '/notes/action/create',
   },
   openGraph: {
     title: 'Create note',
-    description:
-      'Create a new note to organize your tasks, ideas, and plans.',
+    description: 'Create a new note to organize your tasks, ideas, and plans.',
     url: 'https://08-zustand-ecru-tau.vercel.app/notes/action/create',
     images: [
       {
